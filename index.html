@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Mythos, Fable 5 사태와 AI 국력 학습 페이지</title>
+  <style>
+    :root {
+      --bg: #f7f0df;
+      --paper: #fffaf0;
+      --paper-2: #fff6e6;
+      --ink: #2f281f;
+      --muted: #6f6356;
+      --brown: #8b5e34;
+      --brown-dark: #5e3d22;
+      --green: #496b4a;
+      --green-soft: #e8f0df;
+      --orange-soft: #fff0d7;
+      --red-soft: #fde7dd;
+      --red: #9b3d2f;
+      --line: #e4d4bc;
+      --shadow: 0 14px 36px rgba(80, 54, 24, 0.12);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, #fff6df 0, #f7f0df 36%, #f2ead6 100%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 19px;
+      line-height: 1.78;
+      word-break: keep-all;
+    }
+
+    a { color: var(--brown-dark); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+    .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+
+    header.hero {
+      padding: 64px 0 36px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #fffaf0 0%, #f7ead0 100%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 32px;
+      padding: 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: rgba(139, 94, 52, 0.08);
+      right: -60px;
+      top: -70px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-soft);
+      color: #314932;
+      border: 1px solid #cbdabf;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.06em;
+      color: var(--brown-dark);
+      max-width: 840px;
+    }
+
+    .subtitle {
+      margin-top: 22px;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--muted);
+      max-width: 820px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .meta-item b { display: block; color: var(--brown-dark); }
+    .meta-item span { color: var(--muted); font-size: 0.95rem; }
+
+    .page-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      margin-top: 6px;
+    }
+
+    .toc-sidebar {
+      position: sticky;
+      top: 18px;
+      align-self: start;
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      padding-bottom: 6px;
+    }
+
+    nav.toc {
+      margin: 0;
+      background: rgba(255, 250, 240, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 8px 26px rgba(80, 54, 24, 0.08);
+    }
+
+    nav.toc h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      color: var(--brown-dark);
+    }
+
+    .toc-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-list a {
+      display: block;
+      background: #fffdf7;
+      border: 1px solid #eadbc4;
+      border-radius: 15px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 650;
+      line-height: 1.45;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .toc-list a:hover,
+    .toc-list a:focus-visible {
+      background: var(--paper-2);
+      border-color: #d9b98f;
+      outline: none;
+    }
+
+    .toc-list a.active {
+      background: #fff0d7;
+      border-color: var(--brown);
+      color: var(--brown-dark);
+      font-weight: 900;
+      box-shadow: inset 5px 0 0 var(--green);
+      transform: translateX(2px);
+    }
+
+    main { padding-bottom: 70px; }
+
+    section.card {
+      background: rgba(255, 250, 240, 0.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 28px rgba(80, 54, 24, 0.08);
+      padding: 32px;
+      margin: 24px 0;
+      scroll-margin-top: 24px;
+    }
+
+    section.card h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3vw, 2.4rem);
+      line-height: 1.24;
+      letter-spacing: -0.04em;
+      color: var(--brown-dark);
+    }
+
+    section.card h3 {
+      margin-top: 30px;
+      font-size: 1.35rem;
+      color: var(--green);
+    }
+
+    .question-box, .term-box, .need-check, .summary-box {
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin: 18px 0;
+      border: 1px solid transparent;
+    }
+
+    .question-box {
+      background: var(--green-soft);
+      border-color: #cbdabf;
+    }
+
+    .term-box {
+      background: #fffdf7;
+      border-color: var(--line);
+    }
+
+    .term-box b { color: var(--brown-dark); }
+
+    .need-check {
+      background: var(--red-soft);
+      border-color: #efc3b2;
+      color: #6e2a20;
+    }
+
+    .summary-box {
+      background: var(--orange-soft);
+      border-color: #f0d1a2;
+    }
+
+    .source-ref {
+      display: inline-block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #5e3d22;
+      background: #efe0c8;
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-left: 4px;
+      vertical-align: 0.08em;
+      text-decoration: none;
+    }
+
+    .key-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 0;
+      margin: 18px 0;
+      list-style: none;
+    }
+
+    .key-list li {
+      background: #fffdf7;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    .key-list strong { color: var(--brown-dark); display: block; margin-bottom: 4px; }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .time-date {
+      background: #efe0c8;
+      color: var(--brown-dark);
+      font-weight: 900;
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .time-text {
+      background: #fffdf7;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .quiz-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(247, 240, 223, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+      margin: 18px 0 24px;
+      box-shadow: 0 8px 22px rgba(80, 54, 24, 0.08);
+    }
+
+    .score-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-weight: 900;
+      color: var(--brown-dark);
+    }
+
+    .progressbar {
+      height: 14px;
+      background: #eadbc4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progressbar > div {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--brown));
+      transition: width 0.28s ease;
+    }
+
+    .quiz-card {
+      background: #fffdf7;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      margin: 16px 0;
+    }
+
+    .quiz-card h3 {
+      margin: 0 0 10px;
+      color: var(--brown-dark);
+      font-size: 1.18rem;
+    }
+
+    .quiz-type {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    label.option {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #fff8ea;
+      border: 1px solid #eadbc4;
+      border-radius: 16px;
+      padding: 13px 14px;
+      cursor: pointer;
+    }
+
+    label.option:hover { border-color: #c7a77c; }
+    input[type="radio"] { transform: scale(1.18); margin-top: 7px; accent-color: var(--green); }
+
+    textarea.short-answer {
+      width: 100%;
+      min-height: 110px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      font: inherit;
+      line-height: 1.55;
+      background: #fffaf0;
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s;
+    }
+
+    button:active { transform: translateY(1px); }
+    .check-btn, .self-yes { background: var(--green); color: white; box-shadow: 0 8px 18px rgba(73, 107, 74, 0.2); }
+    .reset-btn, .self-no { background: #efe0c8; color: var(--brown-dark); }
+    .check-btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+
+    .feedback {
+      display: none;
+      margin-top: 14px;
+      border-radius: 18px;
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      background: #fffaf0;
+    }
+
+    .feedback.correct { display: block; background: #eef6e6; border-color: #cbdabf; }
+    .feedback.wrong { display: block; background: #fdeee8; border-color: #efc3b2; }
+    .feedback.neutral { display: block; background: #fff6e6; border-color: #e6c99d; }
+
+    .feedback strong { color: var(--brown-dark); }
+
+    .self-check { display: none; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .self-check.show { display: flex; }
+
+    .sources ol { padding-left: 1.2em; }
+    .sources li { margin: 12px 0; }
+
+    footer {
+      color: var(--muted);
+      padding: 36px 0 60px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 980px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .toc-sidebar {
+        position: static;
+        max-height: none;
+        overflow: visible;
+      }
+
+      nav.toc {
+        margin-bottom: 8px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body { font-size: 17px; line-height: 1.72; }
+      .wrap { width: min(100% - 22px, 1080px); }
+      header.hero { padding-top: 28px; }
+      .hero-card, section.card { padding: 24px 18px; border-radius: 22px; }
+      .meta-grid, .toc-list, .key-list { grid-template-columns: 1fr; }
+      .time-row { grid-template-columns: 1fr; }
+      .time-date { text-align: left; }
+      .quiz-header { top: 0; border-radius: 16px; }
+      .score-line { align-items: flex-start; }
+      h1 { letter-spacing: -0.045em; }
+    }
+
+    @media print {
+      .quiz-header { position: static; }
+      button { display: none; }
+      body { background: white; }
+      section.card, .hero-card, nav.toc { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="eyebrow">AI Frontier Learning Note</div>
+        <h1>Claude Mythos, Fable 5 사태와 AI 국력</h1>
+        <p class="subtitle">고성능 AI 모델의 공개·규제·소버린 AI 논쟁을 이해하고, 개인의 AX 전환을 위해 무엇을 먼저 길러야 하는지 정리하는 초보자용 학습 페이지입니다.</p>
+        <div class="meta-grid" aria-label="학습 정보">
+          <div class="meta-item"><b>예상 학습 시간</b><span>약 60분</span></div>
+          <div class="meta-item"><b>난이도</b><span>처음 배우는 사람용</span></div>
+          <div class="meta-item"><b>핵심 키워드</b><span>Fable 5, AI 규제 뉴노멀, AX</span></div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="page-layout wrap">
+    <aside class="toc-sidebar" aria-label="왼쪽 목차 영역">
+      <nav class="toc" aria-label="목차">
+      <h2>목차</h2>
+      <ul class="toc-list">
+      <li><a href="#goals">학습 목표</a></li>
+      <li><a href="#overview">전체 흐름 미리보기</a></li>
+      <li><a href="#section1">1. 사건 개요</a></li>
+      <li><a href="#section2">2. Mythos와 Fable 5</a></li>
+      <li><a href="#section3">3. 규제의 이유와 파장</a></li>
+      <li><a href="#section3b">3-1. AI 규제 뉴노멀</a></li>
+      <li><a href="#section4">4. 스케일링과 경쟁</a></li>
+      <li><a href="#section5">5. 소버린 AI와 국력</a></li>
+      <li><a href="#section6">6. 개인의 AX 전환</a></li>
+      <li><a href="#section7">7. 종합 정리</a></li>
+      <li><a href="#quiz">퀴즈</a></li>
+      <li><a href="#sources">출처 및 참고자료</a></li>
+      </ul>
+      </nav>
+    </aside>
+
+    <main class="content">
+    <section class="card" id="goals">
+      <h2>학습 목표</h2>
+      <ul class="key-list">
+        <li><strong>사건 이해</strong>Claude Mythos와 Fable 5가 왜 논란이 되었는지 설명할 수 있습니다.</li>
+        <li><strong>기술 흐름 이해</strong>스케일, post-training, 데이터셋, 인프라가 왜 중요해졌는지 이해합니다.</li>
+        <li><strong>국가 전략 이해</strong>소버린 AI가 왜 국력과 연결되는지 설명할 수 있습니다.</li>
+        <li><strong>규제 흐름 이해</strong>고성능 AI 출시 과정에 정부 승인과 컴플라이언스가 왜 중요해지는지 이해합니다.</li>
+        <li><strong>개인 역량 점검</strong>개인의 AX 전환을 위해 어떤 역량을 먼저 길러야 하는지 정리합니다.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="overview">
+      <h2>전체 흐름 미리보기</h2>
+      <p>이 학습 페이지는 사건을 단순 뉴스로 보지 않고, 기술 경쟁과 국가 전략, 개인 역량 변화까지 이어서 봅니다.</p>
+      <div class="timeline" aria-label="학습 흐름">
+        <div class="time-row"><div class="time-date">1단계</div><div class="time-text">Fable 5와 Mythos 5가 무엇인지 이해합니다.</div></div>
+        <div class="time-row"><div class="time-date">2단계</div><div class="time-text">왜 접근 제한과 수출 통제가 논의되었는지 살펴봅니다.</div></div>
+        <div class="time-row"><div class="time-date">2-1단계</div><div class="time-text">첨부 자료의 GPT-5.6 사례를 통해 ‘AI 규제 뉴노멀’이라는 흐름을 이해합니다.</div></div>
+        <div class="time-row"><div class="time-date">3단계</div><div class="time-text">AI 경쟁의 중심이 모델 성능만이 아니라 데이터, 인프라, 안전장치, 컴플라이언스 역량으로 옮겨갔음을 이해합니다.</div></div>
+        <div class="time-row"><div class="time-date">4단계</div><div class="time-text">소버린 AI와 국가 경쟁력의 관계를 정리합니다.</div></div>
+        <div class="time-row"><div class="time-date">5단계</div><div class="time-text">개인이 AX 전환을 위해 먼저 길러야 할 역량을 확인합니다.</div></div>
+      </div>
+    </section>
+
+    <section class="card" id="section1">
+      <h2>1. 주제 소개와 사건 개요</h2>
+      <div class="question-box"><strong>핵심 질문</strong><br>왜 하나의 AI 모델 출시가 국가 안보 이슈가 되었을까요?</div>
+      <p>이번 사건의 핵심은 Anthropic이 2026년 6월 9일 <strong>Claude Fable 5</strong>와 <strong>Claude Mythos 5</strong>를 공개한 뒤, 며칠 만에 미국 정부 지시로 접근을 중단했다는 점입니다. Anthropic의 공식 발표는 Fable 5를 “일반 사용자에게 안전하게 제공하기 위해 만든 Mythos급 모델”로 설명했습니다. <a class="source-ref" href="#src-a">출처 A</a></p>
+      <p>Anthropic은 2026년 6월 12일 업데이트에서 Fable 5와 Mythos 5 접근을 중단한다고 밝혔습니다. 이 사건은 고성능 AI 모델이 단순한 제품이 아니라 국가 안보와 산업 경쟁력에 영향을 주는 자산으로 다뤄질 수 있음을 보여줍니다. <a class="source-ref" href="#src-b">출처 B</a></p>
+      <div class="term-box"><b>프론티어 모델</b>은 현재 기술의 최전선에 있는 매우 강력한 AI 모델을 뜻합니다. <b>수출 통제</b>는 특정 기술이 해외로 나가는 것을 국가가 제한하는 제도입니다.</div>
+      <div class="need-check"><strong>확인 필요</strong><br>일부 참고자료에서는 특정 개발자의 jailbreak 제보가 규제의 직접 계기였다고 언급하지만, 공식 발표와 보도의 설명이 완전히 일치한다고 보기는 어렵습니다. 따라서 이 부분은 단정하지 않는 것이 좋습니다.</div>
+    </section>
+
+    <section class="card" id="section2">
+      <h2>2. Mythos와 Fable 5의 차이</h2>
+      <div class="question-box"><strong>핵심 질문</strong><br>Fable 5와 Mythos 5는 같은 계열인데 왜 접근 범위가 달랐을까요?</div>
+      <p>Fable 5와 Mythos 5는 같은 기반 모델을 공유하지만, 제공 방식과 안전장치에서 차이가 있습니다. Fable 5는 일반 사용자용 모델이며, 민감한 주제가 감지되면 더 낮은 위험 수준의 모델인 Claude Opus 4.8로 넘겨 처리하도록 설계되었습니다. <a class="source-ref" href="#src-a">출처 A</a></p>
+      <p>Mythos 5는 일부 사이버 방어 기관과 중요 인프라 제공자에게 제한적으로 제공되는 모델입니다. 사이버 보안 방어에는 강력한 모델이 도움이 될 수 있지만, 같은 능력이 공격에 악용될 수도 있기 때문에 접근을 제한한 것입니다. <a class="source-ref" href="#src-a">출처 A</a></p>
+      <div class="term-box"><b>안전장치</b>는 AI가 위험한 요청에 답하지 않도록 막는 기술적 장치입니다. 예를 들어 악성코드 제작, 생물학적 위해, 위험한 공격 방법 같은 요청을 감지해 차단할 수 있습니다.</div>
+      <p>첨부 유튜브 전사 자료에서는 Mythos를 “신화”, Fable을 “우화”라는 이름의 차이로 해석합니다. Mythos는 제한된 원본에 가깝고, Fable은 대중에게 전달되는 버전처럼 이해할 수 있다는 설명입니다. 다만 이는 공식 명명 의도라기보다는 해석적 설명입니다. <a class="source-ref" href="#src-c">출처 C</a></p>
+    </section>
+
+    <section class="card" id="section3">
+      <h2>3. Fable 5 규제의 이유와 파장</h2>
+      <div class="question-box"><strong>핵심 질문</strong><br>강력한 AI 모델을 공개할 때 가장 큰 위험은 무엇일까요?</div>
+      <p>규제의 표면적 이유는 국가 안보 우려와 안전장치 우회 가능성입니다. Anthropic은 Fable 5가 매우 강력한 능력을 가지기 때문에, 사이버보안 같은 분야에서 악용될 경우 심각한 피해를 만들 수 있다고 설명했습니다. <a class="source-ref" href="#src-a">출처 A</a></p>
+      <div class="term-box"><b>Jailbreak</b>는 AI 모델의 안전장치를 우회해 원래는 답하지 않아야 할 내용을 답하게 만드는 시도입니다. 모델이 강력할수록 이런 우회가 성공했을 때의 위험도 커집니다.</div>
+      <p>독립 레드팀 연구는 Fable 5가 Opus 4.8보다 더 강한 방어력을 보였지만, 지속적인 자동 공격 아래에서는 완전히 안전하다고 보기는 어렵다고 평가했습니다. 즉, 안전장치가 강화되어도 “위험이 완전히 사라졌다”고 말하기는 어렵습니다. <a class="source-ref" href="#src-d">출처 D</a></p>
+      <p>2026년 6월 26~27일 보도에 따르면, 미국 정부는 Mythos 5를 일부 신뢰된 미국 조직에 제한적으로 다시 제공하도록 허용했고, Fable 5의 일반 복구도 논의 중인 것으로 보도되었습니다. 2026년 6월 29일 기준으로는 “Fable 5가 전면 복구되었다”고 단정하기 어렵습니다. <a class="source-ref" href="#src-e">출처 E</a></p>
+    </section>
+
+    <section class="card" id="section3b">
+      <h2>3-1. 추가 사례: GPT-5.6와 AI 규제 뉴노멀</h2>
+      <div class="question-box"><strong>핵심 질문</strong><br>Fable 5와 Mythos 5 사건이 일회성 사건이 아니라면, 앞으로 AI 모델 출시는 어떻게 바뀔까요?</div>
+      <p>새로 첨부한 <strong>「AI 뉴노멀」</strong> 자료는 Fable 5와 Mythos 5에 이어 OpenAI의 차세대 모델 <strong>GPT-5.6</strong>도 미국 정부의 통제선 위에 올라섰다고 설명합니다. 자료에 따르면 백악관은 보안 문제를 이유로 GPT-5.6의 광범위한 일반 출시를 제한하고, 정부 승인을 받은 일부 파트너에게만 우선 공개하도록 OpenAI에 요청한 것으로 정리되어 있습니다. <a class="source-ref" href="#src-i">출처 I</a></p>
+      <div class="need-check"><strong>확인 필요</strong><br>이 내용은 첨부 자료가 The Information 보도를 바탕으로 정리한 업계 아티클입니다. OpenAI 공식 발표문이나 백악관 공식 문서로 같은 내용이 확인되기 전까지는 “보도 및 해석”으로 다루는 것이 안전합니다.</div>
+      <h3>첨부 자료의 핵심 정리</h3>
+      <ul class="key-list">
+        <li><strong>정부 승인 기반 출시</strong>모델을 먼저 소수 파트너에게 제공하고, 백악관이 고객별 접근 권한을 검토한다는 흐름입니다.</li>
+        <li><strong>Mythos급 성능 경계</strong>모델 성능이 일정 임계치에 도달하면 정부가 직접 안전성을 확인하려는 움직임이 커질 수 있습니다.</li>
+        <li><strong>일반 배포 지연</strong>첨부 자료는 Sam Altman의 내부 메시지를 인용해 일반 배포가 몇 주 뒤로 미뤄질 수 있다고 설명합니다. 이 부분도 공식 확인이 필요합니다.</li>
+        <li><strong>컴플라이언스 역량</strong>AI 기업은 기술 개발뿐 아니라 정부와 조율하고 규제를 통과하는 능력도 중요해집니다.</li>
+      </ul>
+      <div class="term-box"><b>AI 규제 뉴노멀</b>은 고성능 AI 모델을 출시할 때 기업이 마음대로 공개하는 것이 아니라, 국가 안보 검토와 단계적 승인 절차를 거치는 흐름이 반복될 수 있다는 뜻입니다.</div>
+      <p>이 사례가 중요한 이유는 Fable 5와 Mythos 5 사건이 단발성 해프닝이 아니라, 앞으로 플래그십 AI 모델 출시의 새로운 표준이 될 수 있다는 점입니다. 즉, AI 경쟁은 <strong>성능 경쟁</strong>만이 아니라 <strong>안전성 검증</strong>, <strong>정부 승인</strong>, <strong>대관 및 컴플라이언스</strong> 경쟁으로 확장되고 있습니다.</p>
+    </section>
+
+    <section class="card" id="section4">
+      <h2>4. AI 스케일링과 Frontier Lab 경쟁</h2>
+      <div class="question-box"><strong>핵심 질문</strong><br>요즘 AI 경쟁은 단순히 모델을 크게 만드는 경쟁일까요?</div>
+      <p>AI 경쟁의 핵심은 모델 크기만이 아닙니다. 첨부 유튜브 자료에서는 경쟁의 핵심을 <strong>스케일 증가</strong>, <strong>post-training</strong>, <strong>데이터셋</strong>, <strong>인프라</strong>로 정리합니다. 여기에 새 첨부 자료의 관점을 더하면, 고성능 모델을 실제 시장에 내놓기 위한 <strong>규제 대응과 컴플라이언스</strong>도 중요한 경쟁력이 됩니다. <a class="source-ref" href="#src-c">출처 C</a> <a class="source-ref" href="#src-i">출처 I</a></p>
+      <div class="term-box"><b>스케일</b>은 모델 크기, 학습 데이터, 연산량을 키우는 것입니다. <b>Post-training</b>은 기본 학습이 끝난 모델을 실제 사용에 맞게 다시 다듬는 과정입니다. 쉽게 말해 “공부를 많이 한 모델”을 “일을 잘하는 모델”로 바꾸는 단계입니다.</div>
+      <p>Anthropic의 Responsible Scaling Policy는 모델 능력이 높아질수록 웹 탐색, 코드 작성, 컴퓨터 사용, 다단계 자율 행동 같은 능력에서 새로운 위험이 생긴다고 설명합니다. 그래서 능력이 커질수록 더 강한 안전장치와 평가가 필요합니다. <a class="source-ref" href="#src-f">출처 F</a></p>
+      <p>Fable 5 발표문도 장기 작업, 복잡한 소프트웨어 엔지니어링, 지식 작업, 비전, 과학 연구에서의 성능을 강조합니다. 이는 AI가 단순한 답변 도구에서 점점 <strong>작업을 맡아 수행하는 에이전트</strong>로 이동하고 있음을 보여줍니다. <a class="source-ref" href="#src-a">출처 A</a></p>
+    </section>
+
+    <section class="card" id="section5">
+      <h2>5. 소버린 AI와 AI 국력</h2>
+      <div class="question-box"><strong>핵심 질문</strong><br>AI 모델이 왜 국가 경쟁력의 일부가 될까요?</div>
+      <p><strong>소버린 AI</strong>는 한 국가가 자국의 인프라, 데이터, 인력, 산업 생태계를 바탕으로 AI를 만들고 운영할 수 있는 능력을 뜻합니다. NVIDIA는 소버린 AI를 국가가 자체 인프라와 데이터, 인력, 비즈니스 네트워크를 사용해 AI를 생산할 수 있는 능력으로 설명합니다. <a class="source-ref" href="#src-g">출처 G</a></p>
+      <p>이번 사건은 소버린 AI 논쟁을 더 현실적으로 만들었습니다. 특정 국가가 만든 최고 성능 AI 모델에 대한 접근이 갑자기 제한될 수 있다면, 다른 국가는 자체 모델과 인프라를 가져야 한다는 압박을 느끼게 됩니다.</p>
+      <ul class="key-list">
+        <li><strong>AI 모델</strong>산업 생산성과 연구 속도에 영향을 줍니다.</li>
+        <li><strong>AI 인프라</strong>데이터센터, 반도체, 전력, 클라우드와 연결됩니다.</li>
+        <li><strong>AI 데이터</strong>언어, 문화, 산업 지식이 반영되는 자산입니다.</li>
+        <li><strong>AI 인재</strong>새로운 산업과 국가 경쟁력을 만드는 기반입니다.</li>
+      </ul>
+      <p>다만 소버린 AI가 반드시 폐쇄적인 자국 중심 AI만을 뜻하는 것은 아닙니다. 핵심 역량은 국내에 확보하되, 안전 표준과 국제 협력을 함께 고려하는 균형이 중요합니다.</p>
+    </section>
+
+    <section class="card" id="section6">
+      <h2>6. 개인의 AX 전환과 필요한 역량</h2>
+      <div class="question-box"><strong>핵심 질문</strong><br>AI 시대에 개인은 무엇을 가장 먼저 훈련해야 할까요?</div>
+      <p><strong>AX</strong>는 AI Transformation의 줄임말로, AI를 활용해 일하는 방식 자체를 바꾸는 전환을 뜻합니다. 개인의 AX 전환은 AI를 검색 도구처럼 쓰는 수준을 넘어, 내 업무의 입력, 처리, 검토, 산출 과정을 AI와 함께 다시 설계하는 것입니다.</p>
+      <ul class="key-list">
+        <li><strong>문제 정의</strong>AI에게 맡길 일을 분명하게 정리하는 능력입니다.</li>
+        <li><strong>도메인 전문성</strong>AI 결과가 맞는지 판단할 수 있는 분야 지식입니다.</li>
+        <li><strong>AI 리터러시</strong>AI가 어떻게 답하고 왜 틀릴 수 있는지 이해하는 능력입니다.</li>
+        <li><strong>검증과 비판적 사고</strong>출처, 논리, 오류 가능성을 확인하는 습관입니다.</li>
+        <li><strong>데이터와 보안 감각</strong>민감 정보와 저작권, 보안 위험을 구분하는 능력입니다.</li>
+        <li><strong>에이전트 협업</strong>목표 설정, 실행 위임, 결과 검토의 루프를 설계하는 능력입니다.</li>
+      </ul>
+      <p>Anthropic의 Claude Code 사용 연구는 사람이 주로 “무엇을 할지”를 정하고, Claude가 “어떻게 실행할지”를 돕는 분업이 실제 사용에서 나타난다고 설명합니다. 이는 앞으로 개인에게 필요한 능력이 단순 프롬프트 작성이 아니라, 목표 설계와 검증 능력으로 이동한다는 점을 보여줍니다. <a class="source-ref" href="#src-h">출처 H</a></p>
+      <div class="summary-box"><strong>초보자 훈련 순서</strong><br>자주 하는 일을 5개 적고, AI에게 맡길 부분과 내가 판단할 부분을 나눕니다. 그다음 AI 결과를 직접 검토하고, 틀린 부분을 체크리스트로 만들면 개인 AX 전환의 기초가 생깁니다.</div>
+    </section>
+
+    <section class="card" id="section7">
+      <h2>7. 종합 정리</h2>
+      <p>Claude Mythos와 Fable 5 사태는 단순한 모델 출시 이슈가 아닙니다. 새로 추가한 GPT-5.6 사례까지 함께 보면, 프론티어 AI가 국가 안보, 산업 경쟁력, 기업의 출시 전략, 개인의 일하는 방식까지 바꾸는 전략 기술이 되었음을 보여줍니다.</p>
+      <div class="summary-box">
+        <strong>핵심 메시지</strong><br>
+        AI는 더 강력해지고 있습니다. 그래서 기업은 안전장치와 정부 승인 절차를 고민하고, 국가는 접근 통제를 고민하며, 개인은 AI와 함께 일하는 방식을 다시 설계해야 합니다.
+      </div>
+      <h3>생각해볼 질문</h3>
+      <ul>
+        <li>강력한 AI 모델은 누구에게, 어느 수준까지 공개되어야 할까요?</li>
+        <li>플래그십 AI 모델 출시 전에 정부 승인이 필요해지는 흐름은 혁신을 돕는 걸까요, 늦추는 걸까요?</li>
+        <li>우리나라가 자체 AI 역량을 확보하려면 무엇이 가장 중요할까요?</li>
+        <li>나는 내 일에서 AI에게 무엇을 맡기고, 무엇은 직접 판단해야 할까요?</li>
+      </ul>
+    </section>
+
+    <section class="card" id="quiz">
+      <h2>퀴즈</h2>
+      <p>총 18문항입니다. OX와 객관식은 자동 채점됩니다. 단답형은 예시 정답을 보고 스스로 이해 여부를 체크하면 점수에 반영됩니다.</p>
+      <div class="quiz-header" aria-live="polite">
+        <div class="score-line">
+          <span id="scoreText">현재 점수: 0 / 18</span>
+          <span id="progressText">채점 완료: 0 / 18</span>
+          <button class="reset-btn" type="button" onclick="resetQuiz()">퀴즈 다시 풀기</button>
+        </div>
+        <div class="progressbar" aria-hidden="true"><div id="progressFill"></div></div>
+        <div id="resultMessage" style="margin-top:10px;color:var(--muted);font-weight:800;">문제를 풀고 정답 확인을 눌러보세요.</div>
+      </div>
+      <div id="quizList"></div>
+    </section>
+
+    <section class="card sources" id="sources">
+      <h2>출처 및 참고자료</h2>
+      <ol>
+        <li id="src-a"><strong>출처 A | Anthropic 공식 발표</strong><br><a href="https://www.anthropic.com/news/claude-fable-5-mythos-5" target="_blank" rel="noopener">Claude Fable 5 and Claude Mythos 5</a>. 2026년 6월 9일 발표. Fable 5, Mythos 5, 안전장치, 가격, 성능 설명을 포함합니다.</li>
+        <li id="src-b"><strong>출처 B | Anthropic 접근 중단 성명</strong><br><a href="https://www.anthropic.com/news/fable-mythos-access" target="_blank" rel="noopener">Statement on the US government directive to suspend access to Fable 5 and Mythos 5</a>. 2026년 6월 12일 성명입니다.</li>
+        <li id="src-c"><strong>출처 C | 첨부 유튜브 전사 자료</strong><br>[Korean] EP 100. Claude Mythos, Fable 5, [DownSub.com].txt. 사건 해석, post-training, 스케일, 소버린 AI 논의를 참고했습니다.</li>
+        <li id="src-d"><strong>출처 D | 레드팀 연구</strong><br><a href="https://arxiv.org/abs/2606.18193" target="_blank" rel="noopener">A Red-Team Study of Anthropic Fable 5 & Opus 4.8 Models</a>. Fable 5와 Opus 4.8의 jailbreak 저항성을 비교한 연구입니다.</li>
+        <li id="src-e"><strong>출처 E | Reuters 보도</strong><br><a href="https://www.reuters.com/technology/us-releases-anthropic-model-mythos-some-us-companies-semafor-reports-2026-06-26/" target="_blank" rel="noopener">US allows Anthropic to release Mythos AI to ‘trusted’ US organizations</a>, <a href="https://www.reuters.com/business/us-close-allowing-anthropic-restore-fable-5-model-axios-reports-2026-06-27/" target="_blank" rel="noopener">US close to allowing Anthropic to restore Fable 5 model</a>. Mythos 5 제한 복구와 Fable 5 복구 논의를 보도했습니다.</li>
+        <li id="src-f"><strong>출처 F | Anthropic Responsible Scaling Policy v3</strong><br><a href="https://www.anthropic.com/news/responsible-scaling-policy-v3" target="_blank" rel="noopener">Responsible Scaling Policy Version 3.0</a>. 고도화된 AI 능력과 안전장치 필요성을 설명합니다.</li>
+        <li id="src-g"><strong>출처 G | NVIDIA 소버린 AI 설명</strong><br><a href="https://blogs.nvidia.com/blog/what-is-sovereign-ai/" target="_blank" rel="noopener">What Is Sovereign AI?</a>. 소버린 AI를 국가의 자체 인프라·데이터·인력 기반 AI 생산 능력으로 설명합니다.</li>
+        <li id="src-h"><strong>출처 H | Anthropic Claude Code 사용 연구</strong><br><a href="https://www.anthropic.com/research/claude-code-expertise" target="_blank" rel="noopener">How expertise shapes usage of Claude Code</a>. 사용자의 전문성과 AI 활용 방식의 관계를 설명합니다.</li>
+        <li id="src-i"><strong>출처 I | 첨부 자료: AI 뉴노멀</strong><br>AI 뉴노멀.txt. 백악관의 GPT-5.6 배포 제한 보도와 AI 규제 뉴노멀 해석을 담은 업계 아티클입니다. 공식 확인 전까지는 일부 내용을 확인 필요로 표시했습니다.</li>
+        <li><strong>추가 참고 | NIST AI Risk Management Framework</strong><br><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">AI Risk Management Framework</a>. AI 위험 관리와 신뢰 가능한 AI 사용 원칙을 참고했습니다.</li>
+      </ol>
+    </section>
+    </main>
+  </div>
+
+  <footer class="wrap">
+    <p>작성 기준일: 2026년 6월 29일. 최신 규제 및 모델 접근 상태는 변동될 수 있으므로 공식 발표를 확인하세요.</p>
+  </footer>
+
+  <script>
+    const quizData = [
+      {id:'q1', section:'1. 사건 개요', type:'OX', question:'Claude Mythos와 Fable 5 사태는 단순히 새로운 AI 모델이 출시된 사건이 아니라, 고성능 AI 모델이 국가 안보와 연결될 수 있음을 보여준 사건이다.', options:['O','X'], answer:'O', explanation:'이 사건은 AI 모델이 단순한 기술 상품을 넘어 국가가 통제할 수 있는 전략 자산으로 다뤄질 수 있음을 보여준다.'},
+      {id:'q2', section:'1. 사건 개요', type:'객관식', question:'다음 중 Fable 5와 Mythos 5 사태의 핵심 흐름으로 가장 적절한 것은?', options:['Anthropic이 저성능 모델을 공개했고, 사용자가 적어 서비스를 종료했다.','고성능 모델이 공개된 뒤, 안전성과 국가 안보 우려로 접근이 제한되었다.','오픈소스 모델이 공개되어 누구나 자유롭게 다운로드할 수 있게 되었다.','AI 모델이 완전히 금지되어 모든 국가에서 사용할 수 없게 되었다.'], answer:'고성능 모델이 공개된 뒤, 안전성과 국가 안보 우려로 접근이 제한되었다.', explanation:'Fable 5와 Mythos 5 사태는 모델 성능, 안전장치 우회 가능성, 국가 안보 문제가 겹치며 접근 제한으로 이어진 사건이다.'},
+      {id:'q3', section:'1. 사건 개요', type:'OX', question:'“Fable 5 접근 제한의 정확한 원인이 Amazon 개발자의 제보 때문이었다”는 설명은 공식적으로 완전히 확인된 사실이므로 단정해도 된다.', options:['O','X'], answer:'X', explanation:'일부 자료에서 가능성이 언급되지만, 공식 발표와 보도가 완전히 일치하지 않는다. 따라서 확인 필요로 두는 것이 안전하다.'},
+      {id:'q4', section:'2. Mythos와 Fable 5', type:'객관식', question:'학습노트의 설명에 따르면 Fable 5의 성격으로 가장 적절한 것은?', options:['일반 사용자에게 더 안전하게 제공하기 위해 제한 장치를 둔 공개형 모델','모든 안전장치가 제거된 연구자 전용 모델','오직 이미지 생성만을 위한 모델','인터넷 검색 기능만 제공하는 보조 모델'], answer:'일반 사용자에게 더 안전하게 제공하기 위해 제한 장치를 둔 공개형 모델', explanation:'Fable 5는 강력한 모델 능력을 일반 사용자에게 제공하되, 민감한 분야에서는 안전장치가 작동하도록 설계된 모델로 설명된다.'},
+      {id:'q5', section:'2. Mythos와 Fable 5', type:'객관식', question:'Mythos 5에 대한 설명으로 가장 적절한 것은?', options:['누구나 무료로 사용할 수 있는 공개 모델이다.','일부 신뢰된 기관이나 중요 인프라 관련 조직에 제한적으로 제공되는 모델이다.','Fable 5보다 훨씬 약한 실험용 모델이다.','AI가 아니라 보안 소프트웨어의 이름이다.'], answer:'일부 신뢰된 기관이나 중요 인프라 관련 조직에 제한적으로 제공되는 모델이다.', explanation:'Mythos 5는 사이버 방어 기관이나 중요 인프라 보호 기관처럼 신뢰된 주체에게 제한적으로 제공되는 모델로 이해할 수 있다.'},
+      {id:'q6', section:'3. 규제의 이유와 파장', type:'OX', question:'Jailbreak는 AI 모델의 안전장치를 우회해, 원래는 답하지 않아야 할 내용을 답하게 만드는 시도를 뜻한다.', options:['O','X'], answer:'O', explanation:'Jailbreak는 AI 안전장치를 우회하는 프롬프트 기법이나 공격 방식을 말한다.'},
+      {id:'q7', section:'3. 규제의 이유와 파장', type:'단답형', question:'Fable 5 사태에서 접근 제한이 논의된 주요 이유를 두 가지 쓰시오.', sample:'국가 안보 우려, 안전장치 우회 가능성', explanation:'Fable 5는 강력한 모델이기 때문에 사이버보안, 생물학, 화학 등 민감한 분야에서 악용될 수 있다는 우려가 있었다.'},
+      {id:'q8', section:'3. 규제의 이유와 파장', type:'OX', question:'Fable 5가 기존 모델보다 더 강한 안전장치를 가졌다면, 더 이상 위험이 없다고 볼 수 있다.', options:['O','X'], answer:'X', explanation:'안전장치가 강화되어도 위험이 완전히 사라지는 것은 아니다. 일부 우회 가능성이나 예측하기 어려운 사용 방식이 남을 수 있다.'},
+      {id:'q9', section:'4. 스케일링과 경쟁', type:'객관식', question:'AI 분야에서 “스케일”이라는 말이 주로 의미하는 것은?', options:['모델 이름을 더 멋지게 바꾸는 것','모델 크기, 학습 데이터, 연산량을 키우는 것','AI 사용자의 나이를 제한하는 것','AI 답변 길이를 짧게 줄이는 것'], answer:'모델 크기, 학습 데이터, 연산량을 키우는 것', explanation:'스케일은 AI 모델의 크기, 학습 데이터 양, 컴퓨팅 자원을 키우는 것을 말한다.'},
+      {id:'q10', section:'4. 스케일링과 경쟁', type:'객관식', question:'Post-training에 대한 설명으로 가장 적절한 것은?', options:['모델을 아예 처음부터 새로 만드는 과정','기본 학습이 끝난 모델을 실제 사용 목적에 맞게 다듬는 과정','AI 모델을 삭제하는 과정','모델의 이름을 바꾸는 마케팅 과정'], answer:'기본 학습이 끝난 모델을 실제 사용 목적에 맞게 다듬는 과정', explanation:'Post-training은 기본 학습을 마친 모델을 실제 사용자가 원하는 방식으로 더 잘 작동하게 만드는 후속 훈련 과정이다.'},
+      {id:'q11', section:'4. 스케일링과 경쟁', type:'객관식', question:'학습노트에서 프론티어 AI 경쟁의 핵심 요소로 제시된 것과 가장 거리가 먼 것은?', options:['데이터셋','컴퓨팅 인프라','Post-training','모델 로고 디자인'], answer:'모델 로고 디자인', explanation:'프론티어 AI 경쟁의 핵심은 데이터, 연산 자원, 학습 방식, 안전장치, 인프라에 있다.'},
+      {id:'q12', section:'5. 소버린 AI와 국력', type:'객관식', question:'소버린 AI의 의미로 가장 적절한 것은?', options:['한 개인이 혼자 AI 모델을 개발하는 능력','국가가 자국의 인프라, 데이터, 인재를 바탕으로 AI를 만들고 운영할 수 있는 능력','AI가 국가를 대신해 모든 정책을 결정하는 체제','외국 AI 서비스를 전면 금지하는 정책'], answer:'국가가 자국의 인프라, 데이터, 인재를 바탕으로 AI를 만들고 운영할 수 있는 능력', explanation:'소버린 AI는 국가가 자체적인 AI 역량을 확보하는 것을 뜻한다.'},
+      {id:'q13', section:'5. 소버린 AI와 국력', type:'객관식', question:'Fable 5 사태가 소버린 AI 논쟁을 강화한 이유로 가장 적절한 것은?', options:['AI 모델이 전혀 쓸모없다는 사실이 드러났기 때문이다.','특정 국가의 고성능 AI 접근이 제한될 수 있다는 현실을 보여주었기 때문이다.','모든 AI 모델이 무료로 공개되었기 때문이다.','AI가 더 이상 국가 경제와 관련이 없다는 점을 보여주었기 때문이다.'], answer:'특정 국가의 고성능 AI 접근이 제한될 수 있다는 현실을 보여주었기 때문이다.', explanation:'고성능 AI 접근이 특정 국가의 통제 아래 놓일 수 있다는 점은 각국의 자체 AI 역량 확보 논의로 이어진다.'},
+      {id:'q14', section:'5. 소버린 AI와 국력', type:'객관식', question:'AI와 국력의 관계를 설명한 내용으로 적절하지 않은 것은?', options:['AI 인프라는 기술 자립도와 관련된다.','AI 인재는 새로운 산업을 만드는 데 중요하다.','AI 데이터는 언어와 문화, 산업 지식을 반영할 수 있다.','AI 역량은 국가 경쟁력과 전혀 관계가 없다.'], answer:'AI 역량은 국가 경쟁력과 전혀 관계가 없다.', explanation:'AI 역량은 산업 생산성, 안보, 외교 협상력, 기술 자립도와 연결될 수 있다.'},
+      {id:'q15', section:'6. 개인의 AX 전환', type:'단답형', question:'개인의 AX 전환이란 무엇인지 한 문장으로 설명하시오.', sample:'AI를 단순한 도구로 쓰는 것을 넘어, 자신의 일하는 방식을 AI와 함께 새롭게 설계하는 과정이다.', explanation:'AX는 AI Transformation을 의미한다. 개인 수준에서는 업무의 입력, 처리, 검토, 산출 과정을 AI와 함께 재구성하는 것을 뜻한다.'},
+      {id:'q16', section:'6. 개인의 AX 전환', type:'단답형', question:'AI 시대에 개인이 가장 먼저 길러야 할 역량 중 하나로 “문제 정의 역량”이 중요한 이유를 쓰시오.', sample:'AI에게 일을 잘 맡기려면 먼저 내가 해결하려는 문제가 무엇인지 분명히 알아야 하기 때문이다.', explanation:'AI는 사용자가 제시한 목표와 조건에 따라 결과를 만든다. 문제가 모호하면 AI의 답변도 모호해질 가능성이 높다.'},
+      {id:'q17', section:'6. 개인의 AX 전환', type:'단답형', question:'도메인 전문성이 AI 활용에 중요한 이유를 쓰시오.', sample:'전문 지식이 있어야 AI가 낸 결과가 맞는지 판단하고, 더 정확한 지시를 내릴 수 있기 때문이다.', explanation:'AI가 일을 대신해 줄 수는 있지만, 결과의 품질을 판단하는 것은 여전히 사람의 역할이다.'},
+      {id:'q18', section:'6. 개인의 AX 전환', type:'단답형', question:'AI 답변을 사용할 때 “검증과 비판적 사고”가 필요한 이유를 쓰시오.', sample:'AI가 그럴듯하게 말해도 틀릴 수 있으므로, 출처와 논리를 확인해야 하기 때문이다.', explanation:'생성형 AI는 유창한 문장을 만들 수 있지만 항상 사실만 말하는 것은 아니다.'}
+    ];
+
+    const state = {};
+    quizData.forEach(q => state[q.id] = {graded:false, correct:false});
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));
+    }
+
+    function renderQuiz() {
+      const list = document.getElementById('quizList');
+      list.innerHTML = quizData.map((q, index) => {
+        const number = index + 1;
+        const typeLabel = q.type;
+        let body = '';
+        if (q.type === '단답형') {
+          body = `
+            <textarea class="short-answer" id="${q.id}-text" placeholder="여기에 답을 적어보세요."></textarea>
+            <button class="check-btn" type="button" onclick="checkShort('${q.id}')">예시 정답 확인</button>
+            <div class="feedback neutral" id="${q.id}-feedback"></div>
+            <div class="self-check" id="${q.id}-self">
+              <button class="self-yes" type="button" onclick="gradeSelf('${q.id}', true)">핵심을 이해했어요</button>
+              <button class="self-no" type="button" onclick="gradeSelf('${q.id}', false)">다시 복습할게요</button>
+            </div>`;
+        } else {
+          body = `
+            <div class="options">
+              ${q.options.map((opt, i) => `
+                <label class="option">
+                  <input type="radio" name="${q.id}" value="${escapeHtml(opt)}" />
+                  <span>${q.type === '객관식' ? (i + 1) + '. ' : ''}${escapeHtml(opt)}</span>
+                </label>`).join('')}
+            </div>
+            <button class="check-btn" type="button" onclick="checkChoice('${q.id}')">정답 확인</button>
+            <div class="feedback" id="${q.id}-feedback"></div>`;
+        }
+        return `<article class="quiz-card" id="card-${q.id}">
+          <span class="quiz-type">${escapeHtml(typeLabel)}</span>
+          <h3>${number}. ${escapeHtml(q.section)}</h3>
+          <p><strong>문제</strong><br>${escapeHtml(q.question)}</p>
+          ${body}
+        </article>`;
+      }).join('');
+      updateScore();
+    }
+
+    function checkChoice(id) {
+      const q = quizData.find(item => item.id === id);
+      const selected = document.querySelector(`input[name="${id}"]:checked`);
+      const feedback = document.getElementById(`${id}-feedback`);
+      if (!selected) {
+        feedback.className = 'feedback neutral';
+        feedback.innerHTML = '<strong>답을 먼저 선택해 주세요.</strong>';
+        return;
+      }
+      const isCorrect = selected.value === q.answer;
+      state[id] = {graded:true, correct:isCorrect};
+      feedback.className = 'feedback ' + (isCorrect ? 'correct' : 'wrong');
+      feedback.innerHTML = `<strong>${isCorrect ? '정답입니다.' : '아쉬워요.'}</strong><br>정답: ${escapeHtml(q.answer)}<br><br>${escapeHtml(q.explanation)}`;
+      updateScore();
+    }
+
+    function checkShort(id) {
+      const q = quizData.find(item => item.id === id);
+      const feedback = document.getElementById(`${id}-feedback`);
+      const self = document.getElementById(`${id}-self`);
+      feedback.className = 'feedback neutral';
+      feedback.innerHTML = `<strong>예시 정답</strong><br>${escapeHtml(q.sample)}<br><br><strong>해설</strong><br>${escapeHtml(q.explanation)}<br><br>내 답이 핵심을 포함했다면 “핵심을 이해했어요”를 눌러주세요.`;
+      self.classList.add('show');
+    }
+
+    function gradeSelf(id, correct) {
+      state[id] = {graded:true, correct};
+      const feedback = document.getElementById(`${id}-feedback`);
+      feedback.className = 'feedback ' + (correct ? 'correct' : 'wrong');
+      feedback.innerHTML += `<br><br><strong>${correct ? '자기 채점: 정답으로 반영했습니다.' : '자기 채점: 복습 문항으로 표시했습니다.'}</strong>`;
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = quizData.length;
+      const graded = Object.values(state).filter(v => v.graded).length;
+      const score = Object.values(state).filter(v => v.graded && v.correct).length;
+      document.getElementById('scoreText').textContent = `현재 점수: ${score} / ${total}`;
+      document.getElementById('progressText').textContent = `채점 완료: ${graded} / ${total}`;
+      document.getElementById('progressFill').style.width = `${(graded / total) * 100}%`;
+      const result = document.getElementById('resultMessage');
+      if (graded < total) {
+        result.textContent = `남은 문항: ${total - graded}개`;
+      } else {
+        const percent = Math.round((score / total) * 100);
+        let msg = '';
+        if (score >= 15) msg = '매우 잘 이해했어요. 이제 이 주제를 다른 사람에게 설명해볼 수 있습니다.';
+        else if (score >= 11) msg = '핵심 흐름은 이해했어요. 헷갈린 섹션만 한 번 더 읽어보세요.';
+        else if (score >= 7) msg = '주요 개념 복습이 필요해요. 소버린 AI와 AX 부분을 다시 확인해보세요.';
+        else msg = '학습노트를 다시 읽어보세요. 용어 박스부터 천천히 다시 보면 좋습니다.';
+        result.textContent = `정답률: ${percent}%. ${msg}`;
+      }
+    }
+
+    function resetQuiz() {
+      quizData.forEach(q => state[q.id] = {graded:false, correct:false});
+      renderQuiz();
+      document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+    }
+
+    function initActiveToc() {
+      const links = Array.from(document.querySelectorAll('.toc-list a'));
+      const sections = links
+        .map(link => document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1))))
+        .filter(Boolean);
+
+      if (!links.length || !sections.length) return;
+
+      function setActive(id) {
+        links.forEach(link => {
+          const isActive = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('active', isActive);
+          if (isActive) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      function updateActiveByScroll() {
+        const guideLine = window.innerHeight * 0.25;
+        let currentId = sections[0].id;
+        sections.forEach(section => {
+          if (section.getBoundingClientRect().top - guideLine <= 0) {
+            currentId = section.id;
+          }
+        });
+        setActive(currentId);
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          setActive(decodeURIComponent(link.getAttribute('href').slice(1)));
+        });
+      });
+
+      const observer = new IntersectionObserver(() => updateActiveByScroll(), {
+        root: null,
+        rootMargin: '-18% 0px -70% 0px',
+        threshold: [0, 0.1, 0.25, 0.5]
+      });
+
+      sections.forEach(section => observer.observe(section));
+      window.addEventListener('scroll', updateActiveByScroll, { passive: true });
+      window.addEventListener('resize', updateActiveByScroll);
+      updateActiveByScroll();
+    }
+
+    renderQuiz();
+    initActiveToc();
+  </script>
+</body>
+</html>
